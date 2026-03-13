@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pregunta</title>
+
+<style>
+
+body{
+    text-align:center;
+    font-family:Arial, sans-serif;
+    background-color:#ffeef2;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    font-size:28px;
+}
+
+img{
+    width:80%;
+    max-width:300px;
+    height:auto;
+    margin-top:20px;
+    border-radius:10px;
+}
+
+button{
+    font-size:20px;
+    padding:12px 25px;
+    margin:10px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+}
+
+#si{
+    background-color:#4CAF50;
+    color:white;
+}
+
+#no{
+    background-color:#ff4d4d;
+    color:white;
+}
+
+#respuesta{
+    font-size:24px;
+    margin-top:20px;
+    color:#333;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1 id="pregunta">Isabel ¿Quieres tener una cita conmigo? </h1>
+
+<img id="imagen" src="image/Perrito.jpg" alt="Perrito">
+
+<br><br>
+
+<button id="si" onclick="respuestaSi()">Sí</button>
+<button id="no" onclick="respuestaNo()">No</button>
+
+<div id="respuesta"></div>
+
+<script>
+
+let tamaño = 20;
+let indice = 0;
+
+let imagenes = [
+"image/Perrito1.jpg",
+"image/Perrito2.jpg",
+"image/Perrito3.jpg",
+"image/Perrito4.jpg"
+];
+
+let textos = [
+"¿Estás segura? ",
+"¿Segurísima? ",
+"Piensa bien tu respuesta ",
+"Última oportunidad... ¿segura? "
+];
+
+function respuestaSi(){
+
+    document.getElementById("respuesta").innerHTML = "¡Sabía que dirías que sí! ❤️";
+
+    document.getElementById("imagen").src = "image/Patricio.jpg";
+
+    document.getElementById("pregunta").innerHTML = "¡Tenemos una cita entonces! 🎉";
+
+    document.getElementById("no").style.display = "none";
+
+}
+
+function respuestaNo(){
+
+    tamaño += 10;
+    document.getElementById("si").style.fontSize = tamaño + "px";
+
+    if(indice < imagenes.length){
+
+        document.getElementById("imagen").src = imagenes[indice];
+
+        document.getElementById("pregunta").innerHTML = textos[indice];
+
+        indice++;
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
